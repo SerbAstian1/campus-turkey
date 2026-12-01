@@ -7,15 +7,9 @@
  * engines respond by demoting the page or discarding the tag set entirely. The sitemap
  * repeats the same claim, so it draws on the same list.
  *
- * That is audit finding M4: seventeen locales advertised, one delivered. 10,671 of the
- * strings behind those tags did not exist.
- *
- * **Why availability and advertising are separated rather than one list trimmed.** Every
- * locale in `LOCALES` still routes, still appears in the switcher, and still renders
- * whatever has been translated over an English base. Removing them would take working
- * pages away from visitors to fix a problem that only exists in a meta tag. So `LOCALES`
- * stays seventeen and `ADVERTISED_LOCALES` is the honest subset — and this file is what
- * keeps the second one honest, by measuring the files rather than trusting the list.
+ * The client has selected five supported languages. Every supported locale is also
+ * advertised to search engines, and this file measures that each catalogue can back
+ * the claim.
  *
  * The floor is 90%. Below that a visitor arriving from a search result for their own
  * language lands on a page that is substantially not in it, which is the outcome the tag
@@ -118,30 +112,9 @@ describe("every advertised locale", () => {
   );
 });
 
-describe("the locales held back", () => {
-  it("are held back for a measurable reason, not an arbitrary one", () => {
-    // The other side of the gate: anything excluded should genuinely be below the floor.
-    // If a locale is complete and still not advertised, that is a list somebody forgot to
-    // update, and this names it rather than leaving the work invisible.
-    const ready: string[] = [];
-
-    for (const locale of LOCALES) {
-      if ((ADVERTISED_LOCALES as readonly string[]).includes(locale)) continue;
-      if (coverageOf(locale, source) >= ADVERTISED_COVERAGE_FLOOR) ready.push(locale);
-    }
-
-    expect(
-      ready,
-      `These locales now meet the ${ADVERTISED_COVERAGE_FLOOR * 100}% floor and should be added to ` +
-        `ADVERTISED_LOCALES: ${ready.join(", ")}`,
-    ).toEqual([]);
-  });
-
-  it("still route and still render, because availability is not advertising", () => {
-    // The distinction this whole file rests on. Turkish is not advertised; Turkish still
-    // works. Collapsing the two lists would take working pages away from visitors to fix
-    // a problem that lives in a meta tag.
-    expect(LOCALES.length).toBeGreaterThan(ADVERTISED_LOCALES.length);
-    expect(LOCALES as readonly string[]).toContain("tr");
+describe("the supported language set", () => {
+  it("contains only the five client-approved languages", () => {
+    expect(LOCALES).toEqual(["en", "ar", "fr", "tr", "es"]);
+    expect(ADVERTISED_LOCALES).toEqual(["en", "ar", "fr", "es"]);
   });
 });

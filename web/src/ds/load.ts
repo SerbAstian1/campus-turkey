@@ -16,7 +16,7 @@
  * The four patches at the bottom are the prototype's, reproduced from
  * `Campus Turkey Website.html`. Without them the site is subtly wrong: forms do not
  * validate, reveals miss route-mounted subtrees, hover states on buttons are dead and
- * eleven of the seventeen languages are missing.
+ * the design system language list must be filtered to the five supported site locales.
  */
 
 import React from "react";
@@ -305,26 +305,18 @@ function patchButtonClass(ds: Record<string, unknown>) {
   ds["Button"] = Button;
 }
 
-/**
- * The switcher defaults to the design system's own six-language array, and neither the
- * navbar nor the footer forwards a `languages` prop — so extending it in place is what
- * reaches every control at once.
- */
+/** Keep the design system switcher in sync with the five site locales. */
 function patchLanguages(ds: Record<string, unknown>) {
   const languages = ds["LANGUAGES"] as { code: string; label: string; flag: string; dir: string }[] | undefined;
-  if (!languages || languages.length !== 6) return;
+  if (!languages) return;
 
-  languages.push(
+  languages.splice(
+    0,
+    languages.length,
+    { code: "EN", label: "English", flag: "🇬🇧", dir: "ltr" },
+    { code: "FR", label: "Français", flag: "🇫🇷", dir: "ltr" },
+    { code: "AR", label: "العربية", flag: "🇸🇦", dir: "rtl" },
+    { code: "TR", label: "Türkçe", flag: "🇹🇷", dir: "ltr" },
     { code: "ES", label: "Español", flag: "🇪🇸", dir: "ltr" },
-    { code: "PT", label: "Português", flag: "🇧🇷", dir: "ltr" },
-    { code: "FA", label: "فارسی", flag: "🇮🇷", dir: "rtl" },
-    { code: "UR", label: "اردو", flag: "🇵🇰", dir: "rtl" },
-    { code: "HI", label: "हिन्दी", flag: "🇮🇳", dir: "ltr" },
-    { code: "BN", label: "বাংলা", flag: "🇧🇩", dir: "ltr" },
-    { code: "ID", label: "Bahasa Indonesia", flag: "🇮🇩", dir: "ltr" },
-    { code: "ZH", label: "中文", flag: "🇨🇳", dir: "ltr" },
-    { code: "HA", label: "Hausa", flag: "🇳🇬", dir: "ltr" },
-    { code: "YO", label: "Yorùbá", flag: "🇳🇬", dir: "ltr" },
-    { code: "IG", label: "Igbo", flag: "🇳🇬", dir: "ltr" },
   );
 }

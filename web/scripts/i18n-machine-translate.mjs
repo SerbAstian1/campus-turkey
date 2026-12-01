@@ -58,12 +58,8 @@ const root = join(here, "..");
 const messagesDir = join(root, "src/i18n/messages");
 const cacheFile = join(here, ".i18n-mt-cache.json");
 
-/** Target locales, and the code each provider wants. Only `zh` differs from the folder. */
-const TARGET = {
-  ar: "ar", bn: "bn", es: "es", fa: "fa", fr: "fr", ha: "ha", hi: "hi",
-  id: "id", ig: "ig", pt: "pt", ru: "ru", sw: "sw", tr: "tr", ur: "ur",
-  yo: "yo", zh: "zh-CN",
-};
+/** Non-English locales this site supports and the code each provider wants. */
+const TARGET = { ar: "ar", es: "es", fr: "fr", tr: "tr" };
 
 /**
  * Strings that must survive untranslated.
@@ -124,10 +120,9 @@ function placeholders(text) {
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const limited = () => Object.assign(new Error("rate limited"), { rateLimited: true });
 
-/** DeepL wants uppercase, and regionalises two of these. */
+/** DeepL wants uppercase language codes. */
 function deeplTarget(code) {
-  const special = { "zh-CN": "ZH", pt: "PT-BR" };
-  return special[code] || code.toUpperCase();
+  return code.toUpperCase();
 }
 
 /**
@@ -135,7 +130,7 @@ function deeplTarget(code) {
  *
  * Defaults to the keyless endpoint, because it needs no account and is the first thing
  * worth trying. The keyed alternatives are the fallback, and at this volume all three are
- * free: the whole catalogue is roughly 384,000 characters across sixteen locales, against
+ * free: the whole catalogue is roughly 384,000 characters across four locales, against
  * DeepL's 500,000 per month, Google Cloud's 500,000 and Azure's 2,000,000. One key, one
  * run, and no runtime dependency afterwards.
  *

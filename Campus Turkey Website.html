@@ -233,23 +233,10 @@ form label,form label>*{min-width:0}
     return React.createElement(BaseButton, next);
   };
 
-  /* The switcher defaults to this array, and the navbar and footer do not forward a
-     languages prop, so extending it in place reaches every control at once. */
-  if (DS.LANGUAGES && DS.LANGUAGES.length === 6) {
-    DS.LANGUAGES.push(
-      { code: "ES", label: "Español", flag: "🇪🇸", dir: "ltr" },
-      { code: "PT", label: "Português", flag: "🇧🇷", dir: "ltr" },
-      { code: "FA", label: "فارسی", flag: "🇮🇷", dir: "rtl" },
-      { code: "UR", label: "اردو", flag: "🇵🇰", dir: "rtl" },
-      { code: "HI", label: "हिन्दी", flag: "🇮🇳", dir: "ltr" },
-      { code: "BN", label: "বাংলা", flag: "🇧🇩", dir: "ltr" },
-      { code: "ID", label: "Bahasa Indonesia", flag: "🇮🇩", dir: "ltr" },
-      { code: "ZH", label: "中文", flag: "🇨🇳", dir: "ltr" },
-      { code: "HA", label: "Hausa", flag: "🇳🇬", dir: "ltr" },
-      { code: "YO", label: "Yorùbá", flag: "🇳🇬", dir: "ltr" },
-      { code: "IG", label: "Igbo", flag: "🇳🇬", dir: "ltr" }
-    );
-  }
+  DS.LANGUAGES = DS.LANGUAGES.filter(function (language) {
+    return ["EN", "FR", "AR", "TR", "ES"].includes(language.code);
+  });
+
 })();
 </script>
 <script type="text/babel" src="site/Common.jsx"></script>

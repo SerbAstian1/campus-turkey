@@ -58,7 +58,7 @@ function readPhraseList(index) {
   const list = source.slice(start, end);
   const entries = {};
 
-  // Rows are `p("English", "ar", "fr", "tr", "ru", "sw"),` — a helper call, not an
+  // Rows are `p("English", "ar", "fr", "tr"),` — a helper call, not an
   // array literal, which is what the first version of this script assumed.
   for (const row of list.matchAll(/\bp\(([^)]*)\)/g)) {
     const parts = [...row[1].matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((m) =>
@@ -72,12 +72,12 @@ function readPhraseList(index) {
 }
 
 /* Column order in PHRASE_LIST, after the English one. */
-const PHRASE_ORDER = { ar: 0, fr: 1, tr: 2, ru: 3, sw: 4 };
+const PHRASE_ORDER = { ar: 0, fr: 1, tr: 2 };
 
 let written = 0;
 
 for (const [locale, code] of Object.entries({
-  ar: "AR", fr: "FR", tr: "TR", ru: "RU", sw: "SW",
+  ar: "AR", fr: "FR", tr: "TR",
 })) {
   const translated = readBlock(code);
   const messages = {};
