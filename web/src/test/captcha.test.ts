@@ -95,8 +95,15 @@ describe("challenge language", () => {
     expect(hCaptchaLanguage("fr")).toBe("fr");
   });
 
-  it("uses hCaptcha's explicit Simplified Chinese code", () => {
-    expect(hCaptchaLanguage("zh")).toBe("zh-CN");
+  it.each(["en", "fr", "ar", "tr", "es"] as const)(
+    "passes the supported %s locale through to hCaptcha",
+    (locale) => {
+      expect(hCaptchaLanguage(locale)).toBe(locale);
+    },
+  );
+
+  it("uses the active locale in the SDK URL", () => {
+    expect(hCaptchaScriptSource("es")).toContain("hl=es");
   });
 
   it("forces French while loading the SDK so the challenge prompt is localized too", () => {
@@ -105,7 +112,4 @@ describe("challenge language", () => {
     );
   });
 
-  it("uses the provider's Chinese code in the SDK URL", () => {
-    expect(hCaptchaScriptSource("zh")).toContain("hl=zh-CN");
-  });
 });

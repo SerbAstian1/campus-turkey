@@ -38,9 +38,9 @@ declare global {
 const SITE_KEY = process.env.NEXT_PUBLIC_HCAPTCHA_SITE_KEY;
 const SCRIPT_BASE = "https://js.hcaptcha.com/1/api.js";
 
-/** hCaptcha supports every site locale; Simplified Chinese uses its provider code. */
+/** The provider accepts the same language codes as the five site locales. */
 export function hCaptchaLanguage(locale: Locale): string {
-  return locale === "zh" ? "zh-CN" : locale;
+  return locale;
 }
 
 /**
