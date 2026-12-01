@@ -115,6 +115,6 @@ describe("every advertised locale", () => {
 describe("the supported language set", () => {
   it("contains only the five client-approved languages", () => {
     expect(LOCALES).toEqual(["en", "ar", "fr", "tr", "es"]);
-    expect(ADVERTISED_LOCALES).toEqual(["en", "ar", "fr", "es"]);
+    expect(ADVERTISED_LOCALES).toEqual(["en", "ar", "fr", "tr", "es"]);
   });
 });

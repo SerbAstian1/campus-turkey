@@ -250,7 +250,9 @@ function remember(locale, english, translated) {
 const args = process.argv.slice(2);
 const limitAt = args.indexOf("--limit");
 const limit = limitAt === -1 ? Infinity : Number(args[limitAt + 1]);
-const named = args.filter((a, i) => !a.startsWith("--") && i !== limitAt + 1);
+const named = args.filter(
+  (a, i) => !a.startsWith("--") && !(limitAt !== -1 && i === limitAt + 1),
+);
 const locales = named.length ? named : Object.keys(TARGET);
 
 for (const locale of locales) {

@@ -22,9 +22,9 @@ export const LOCALES = [
 
 
 /**
- * The locales advertised to search engines. Turkish remains available in the switcher,
- * but is held out of hreflang until its catalogue meets the coverage floor. */
-export const ADVERTISED_LOCALES = [DEFAULT_LOCALE, "ar", "fr", "es"] as const;
+ * The locales advertised to search engines. Only advertise a locale after its catalogue
+ * meets the coverage floor. */
+export const ADVERTISED_LOCALES = [DEFAULT_LOCALE, "ar", "fr", "tr", "es"] as const;
 
 /** The share of the English catalogue a locale must carry before it may be advertised. */
 export const ADVERTISED_COVERAGE_FLOOR = 0.9;
