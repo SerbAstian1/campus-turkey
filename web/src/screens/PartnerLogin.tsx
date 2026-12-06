@@ -220,7 +220,17 @@ export default function PartnerLogin() {
 
   return (
     <div style={{ minHeight: "100dvh", display: "grid", gridTemplateColumns: "1.05fr 1fr" }}>
-      <div style={{ background: "var(--gradient-brand-deep)", padding: "var(--section-y) var(--gutter)", display: "flex", flexDirection: "column", gap: "var(--space-8)", justifyContent: "center" }}>
+      <div style={{
+        backgroundColor: "var(--green-800)",
+        backgroundImage: "linear-gradient(145deg, rgba(10,44,30,.88) 0%, rgba(15,61,42,.78) 100%), url('/assets/editorial/student-advising.webp')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        padding: "var(--section-y) var(--gutter)",
+        display: "flex",
+        flexDirection: "column",
+        gap: "var(--space-8)",
+        justifyContent: "center",
+      }}>
         <Logo variant="lockup" theme="reversed" height={96} assetBase={ASSETS} />
         <h1 style={{ color: "var(--white)", fontSize: "var(--fs-h1)", lineHeight: "var(--lh-display)", maxWidth: 460, margin: 0 }}>{t("The Campus Turkey portal")}</h1>
         <BrandDivider theme="dark" style={{ maxWidth: 280 }} />
