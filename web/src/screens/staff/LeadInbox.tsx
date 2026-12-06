@@ -19,6 +19,7 @@
 import { useState } from "react";
 import { Button, Card, Icon, Input, Select } from "@/ds";
 import { toast } from "@/app/toast";
+import { AlertDialog, ConfirmDialog } from "@/components/Dialogs";
 import { ItemOverflowMenu } from "@/components/ItemOverflowMenu";
 import { act, useLeadInbox, when, type LeadType, type QueueLead } from "@/features/staff/data";
 import { Filters, QueueState, StatusDot } from "./shared";
@@ -114,12 +115,16 @@ function LeadRow({
   const [open, setOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   const latest = lead.latest;
   const withheld = latest ? "withheld" in latest.payload : false;
   const name = lead.name ?? lead.email;
   const isStudentApplication = (latest?.type ?? lead.kind) === "STUDY";
   const itemName = isStudentApplication ? "application" : "enquiry";
+  const accountNote = lead.status === "CONVERTED"
+    ? " The associated login will also be permanently closed so this email can register again."
+    : "";
 
   /**
    * The newest message's date, not the lead's. The lead's is the latest of all of them,
@@ -131,18 +136,11 @@ function LeadRow({
   );
 
   const deleteLead = async () => {
-    const accountNote = lead.status === "CONVERTED"
-      ? " The associated login will also be permanently closed so this email can register again."
-      : "";
-    const confirmed = window.confirm(
-      `Delete this ${itemName} and all of its messages?${accountNote} This cannot be undone.`,
-    );
-    if (!confirmed) return;
-
     setDeleting(true);
     setDeleteError(null);
     const result = await act(`/api/staff/leads/${lead.id}`, undefined, "DELETE");
     setDeleting(false);
+    setConfirmDelete(false);
 
     if (!result.ok) {
       setDeleteError(result.message);
@@ -154,6 +152,26 @@ function LeadRow({
   };
 
   return (
+    <>
+    <ConfirmDialog
+      open={confirmDelete}
+      title={`Delete this ${itemName}?`}
+      description={`This permanently deletes this ${itemName} and all its messages.${accountNote} This cannot be undone.`}
+      confirmLabel={`Delete ${itemName}`}
+      cancelLabel="Cancel"
+      destructive
+      busy={deleting}
+      onCancel={() => setConfirmDelete(false)}
+      onConfirm={() => void deleteLead()}
+    />
+    <AlertDialog
+      open={Boolean(deleteError)}
+      title={`Could not delete ${itemName}`}
+      description={deleteError ?? ""}
+      actionLabel="Close"
+      tone="danger"
+      onClose={() => setDeleteError(null)}
+    />
     <Card padding="var(--space-6)" radius="var(--radius-lg)" elevation="sm">
       <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-5)", alignItems: "flex-start" }}>
         <div style={{ flex: "1 1 260px", minWidth: 0 }}>
@@ -205,18 +223,12 @@ function LeadRow({
                 icon: "trash",
                 danger: true,
                 disabled: deleting,
-                onSelect: () => { void deleteLead(); },
+                onSelect: () => { setDeleteError(null); setConfirmDelete(true); },
               },
             ]}
           />
         </div>
       </div>
-
-      {deleteError ? (
-        <p role="alert" style={{ margin: "var(--space-3) 0 0", color: "var(--status-danger)", fontSize: "var(--fs-body-sm)" }}>
-          {deleteError}
-        </p>
-      ) : null}
 
       {withheld || !latest ? (
         <p style={{ margin: "var(--space-4) 0 0", color: "var(--text-muted)", fontSize: "var(--fs-body-sm)" }}>
@@ -272,6 +284,7 @@ function LeadRow({
         <ApproveStudent lead={lead} onDone={onDone} />
       ) : null}
     </Card>
+    </>
   );
 }
 

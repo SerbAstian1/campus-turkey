@@ -22,6 +22,7 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { BrandDivider, Button, Card, Icon, Input, LanguageSwitcher, Logo, ASSETS } from "@/ds";
 import { toast } from "@/app/toast";
+import { AlertDialog, ConfirmDialog } from "@/components/Dialogs";
 import { ItemOverflowMenu } from "@/components/ItemOverflowMenu";
 import { useT } from "@/i18n/context";
 import { useLocaleSwitch } from "@/i18n/switch";
@@ -288,24 +289,54 @@ function Applications({ applications, onChanged }: { applications: StudentApplic
 
 function ApplicationList({ applications, onChanged }: { applications: StudentApplication[]; onChanged: () => void }) {
   const t = useT();
+  const [pendingDelete, setPendingDelete] = useState<StudentApplication | null>(null);
+  const [deleteBusy, setDeleteBusy] = useState(false);
+  const [deleteFailure, setDeleteFailure] = useState<string | null>(null);
 
-  const deleteDraft = async (application: StudentApplication) => {
-    if (!window.confirm(t("Delete this draft application? This cannot be undone."))) return;
+  const deleteDraft = async () => {
+    if (!pendingDelete) return;
+    setDeleteBusy(true);
     try {
-      const response = await fetch(`/api/student/applications/${application.id}`, { method: "DELETE" });
+      const response = await fetch(`/api/student/applications/${pendingDelete.id}`, { method: "DELETE" });
       if (!response.ok) {
         const body = (await response.json().catch(() => ({}))) as { error?: { message?: string } };
-        toast(body.error?.message ?? t("We could not delete that application."));
+        setDeleteFailure(body.error?.message ?? t("We could not delete that application."));
         return;
       }
       toast(t("Draft application deleted."));
       onChanged();
     } catch {
-      toast(t("We could not reach the server."));
+      setDeleteFailure(t("We could not reach the server."));
+    } finally {
+      setDeleteBusy(false);
+      setPendingDelete(null);
     }
   };
 
   return (
+    <>
+    <ConfirmDialog
+      open={Boolean(pendingDelete)}
+      title={t("Delete draft application?")}
+      description={t("Delete this draft application? This cannot be undone.")}
+      confirmLabel={t("Delete draft")}
+      cancelLabel={t("Cancel")}
+      busyLabel={t("Working…")}
+      closeLabel={t("Close")}
+      destructive
+      busy={deleteBusy}
+      onCancel={() => setPendingDelete(null)}
+      onConfirm={() => void deleteDraft()}
+    />
+    <AlertDialog
+      open={Boolean(deleteFailure)}
+      title={t("Could not delete application")}
+      description={deleteFailure ?? ""}
+      actionLabel={t("Close")}
+      tone="danger"
+      closeLabel={t("Close")}
+      onClose={() => setDeleteFailure(null)}
+    />
     <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-4)" }}>
       {applications.map((a) => {
         const copy = STATUS_COPY[a.status];
@@ -347,7 +378,7 @@ function ApplicationList({ applications, onChanged }: { applications: StudentApp
                     },
                     ...(a.status === "DRAFT" ? [{
                       label: t("Delete draft"), icon: "trash", danger: true,
-                      onSelect: () => void deleteDraft(a),
+                      onSelect: () => { setDeleteFailure(null); setPendingDelete(a); },
                     }] : []),
                   ]}
                 />
@@ -360,6 +391,7 @@ function ApplicationList({ applications, onChanged }: { applications: StudentApp
         );
       })}
     </div>
+    </>
   );
 }
 
@@ -368,6 +400,9 @@ type ProfileField = "name" | "nationality" | "countryOfResidence" | "phone" | "a
 function Profile({ profile, onChanged }: { profile: StudentProfile | null; onChanged: () => void }) {
   const t = useT();
   const [editing, setEditing] = useState<ProfileField | null>(null);
+  const [pendingClear, setPendingClear] = useState<ProfileField | null>(null);
+  const [clearFailure, setClearFailure] = useState<string | null>(null);
+  const [clearBusy, setClearBusy] = useState(false);
   const [value, setValue] = useState("");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -433,25 +468,49 @@ function Profile({ profile, onChanged }: { profile: StudentProfile | null; onCha
 
   const clear = async (row: (typeof rows)[number]) => {
     if (!row.clearable || !row.raw) return;
-    if (!window.confirm(t("Delete {field} from your profile?", { field: row.label.toLowerCase() }))) return;
 
-    setBusy(true);
+    setClearBusy(true);
     const input = { [row.key]: null } as StudentProfileUpdate;
     const result = await updateStudentProfile(input);
-    setBusy(false);
+    setClearBusy(false);
     if (!result.ok) {
-      toast(result.message);
+      setClearFailure(result.message);
+      setPendingClear(null);
       return;
     }
     toast(t("Profile updated."));
+    setPendingClear(null);
     if (editing === row.key) setEditing(null);
     onChanged();
   };
 
   const editingRow = rows.find((row) => row.key === editing);
+  const clearingRow = rows.find((row) => row.key === pendingClear);
 
   return (
     <>
+      <ConfirmDialog
+        open={Boolean(clearingRow)}
+        title={t("Remove profile detail?")}
+        description={clearingRow ? t("Delete {field} from your profile?", { field: clearingRow.label.toLowerCase() }) : ""}
+        confirmLabel={t("Remove")}
+        cancelLabel={t("Cancel")}
+        busyLabel={t("Working…")}
+        closeLabel={t("Close")}
+        destructive
+        busy={clearBusy}
+        onCancel={() => setPendingClear(null)}
+        onConfirm={() => { if (clearingRow) void clear(clearingRow); }}
+      />
+      <AlertDialog
+        open={Boolean(clearFailure)}
+        title={t("Could not update profile")}
+        description={clearFailure ?? ""}
+        actionLabel={t("Close")}
+        tone="danger"
+        closeLabel={t("Close")}
+        onClose={() => setClearFailure(null)}
+      />
       <Heading title={t("Profile")} lead={t("Your details as Campus Turkey holds them.")} />
       <Card padding="var(--space-8)" radius="var(--radius-lg)" elevation="sm">
         <dl style={{ display: "flex", flexDirection: "column", gap: 0, margin: 0 }}>
@@ -465,7 +524,7 @@ function Profile({ profile, onChanged }: { profile: StudentProfile | null; onCha
                   { label: t("Edit"), icon: "pencil", onSelect: () => beginEdit(row.key) },
                   ...(row.clearable && row.raw ? [{
                     label: t("Delete value"), icon: "trash", danger: true,
-                    onSelect: () => void clear(row),
+                    onSelect: () => { setClearFailure(null); setPendingClear(row.key); },
                   }] : []),
                 ]}
               />

@@ -30,6 +30,7 @@
 import { useState } from "react";
 import { Button, Card, Icon, Input } from "@/ds";
 import { toast } from "@/app/toast";
+import { AlertDialog, ConfirmDialog } from "@/components/Dialogs";
 import { ItemOverflowMenu } from "@/components/ItemOverflowMenu";
 import {
   act, when, waiting,
@@ -106,22 +107,19 @@ function ApplicationRow({
   const [busy, setBusy] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
 
   const decidable = DECIDABLE.includes(application.status);
   // A rejection without a reason is refused by the API, so the button stays inert until
   // there is one rather than letting the reviewer discover it on submit.
   const ready = choice === "APPROVE" || (choice === "REJECT" && note.trim().length > 0);
+  const accountNote = application.status === "APPROVED"
+    ? " The representative's login will also be permanently closed so this email can register again."
+    : "";
 
   async function deleteApplication() {
-    const accountNote = application.status === "APPROVED"
-      ? " The representative's login will also be permanently closed so this email can register again."
-      : "";
-    const confirmed = window.confirm(
-      `Delete this representative application?${accountNote} This cannot be undone.`,
-    );
-    if (!confirmed) return;
-
     setDeleting(true);
     setError(null);
     const result = await act(
@@ -130,9 +128,10 @@ function ApplicationRow({
       "DELETE",
     );
     setDeleting(false);
+    setConfirmDelete(false);
 
     if (!result.ok) {
-      setError(result.message);
+      setDeleteError(result.message);
       return;
     }
 
@@ -174,6 +173,26 @@ function ApplicationRow({
   }
 
   return (
+    <>
+    <ConfirmDialog
+      open={confirmDelete}
+      title="Delete representative application?"
+      description={`This permanently deletes the application.${accountNote} This cannot be undone.`}
+      confirmLabel="Delete application"
+      cancelLabel="Cancel"
+      destructive
+      busy={deleting}
+      onCancel={() => setConfirmDelete(false)}
+      onConfirm={() => void deleteApplication()}
+    />
+    <AlertDialog
+      open={Boolean(deleteError)}
+      title="Could not delete application"
+      description={deleteError ?? ""}
+      actionLabel="Close"
+      tone="danger"
+      onClose={() => setDeleteError(null)}
+    />
     <Card padding="var(--space-6)" style={{ display: "flex", flexDirection: "column", gap: "var(--space-4)" }}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-4)", justifyContent: "space-between", alignItems: "flex-start" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>
@@ -206,7 +225,7 @@ function ApplicationRow({
                 icon: "trash",
                 danger: true,
                 disabled: deleting,
-                onSelect: () => { void deleteApplication(); },
+                onSelect: () => { setDeleteError(null); setConfirmDelete(true); },
               },
             ]}
           />
@@ -311,6 +330,7 @@ function ApplicationRow({
         </div>
       ) : null}
     </Card>
+    </>
   );
 }
 
