@@ -37,7 +37,7 @@ function WhatsAppAction({ label = "Chat on WhatsApp", tone = "brand", size = 56,
   const dark = tone === "onDark";
   const disc = size - 10;
   return (
-    <a href={`https://wa.me/905550000000?text=${encodeURIComponent("Hello Campus Turkey, I have a question.")}`}
+    <a href={`https://wa.me/905357330775?text=${encodeURIComponent("Hello Campus Turkey, I have a question.")}`}
       target="_blank" rel="noopener" aria-label={label}
       onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
       onFocus={() => setHover(true)} onBlur={() => setHover(false)}

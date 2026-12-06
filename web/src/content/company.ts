@@ -6,7 +6,7 @@
 import type { ContactDetails, Leader, Milestone, Office } from "./types";
 
 export const offices: Office[] = [
-  { city: "Istanbul", role: "Head office", address: "Şişli, Istanbul, Türkiye", phone: "+90 555 000 0000" },
+  { city: "Istanbul", role: "Head office", address: "Şişli, Istanbul, Türkiye", phone: "+90 535 733 0775" },
   { city: "Ankara", role: "University liaison", address: "Çankaya, Ankara, Türkiye", phone: "+90 555 000 0001" },
   { city: "Lagos", role: "West Africa representative", address: "Ikeja, Lagos, Nigeria", phone: "+234 800 000 0000" },
 ];
@@ -37,7 +37,7 @@ export const accreditations: string[] = [
 
 export const contact: ContactDetails = {
   address: "Şişli, Istanbul, Türkiye",
-  phone: "+90 555 000 0000",
+  phone: "+90 535 733 0775",
   email: "apply@campusturkey.org",
   whatsapp: "WhatsApp us",
 };

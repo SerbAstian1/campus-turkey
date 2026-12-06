@@ -397,7 +397,7 @@
           ["Our position", "We do not take a commission from your treatment price, and we send you the hospital's own written quote."]] },
     ],
     offices: [
-      { city: "Istanbul", role: "Head office", address: "Şişli, Istanbul, Türkiye", phone: "+90 555 000 0000" },
+      { city: "Istanbul", role: "Head office", address: "Şişli, Istanbul, Türkiye", phone: "+90 535 733 0775" },
       { city: "Ankara", role: "University liaison", address: "Çankaya, Ankara, Türkiye", phone: "+90 555 000 0001" },
       { city: "Lagos", role: "West Africa representative", address: "Ikeja, Lagos, Nigeria", phone: "+234 800 000 0000" },
     ],
@@ -425,7 +425,7 @@
       { icon: "instagram", label: "Instagram" }, { icon: "facebook", label: "Facebook" },
       { icon: "linkedin", label: "LinkedIn" }, { icon: "youtube", label: "YouTube" },
     ],
-    contact: { address: "Şişli, Istanbul, Türkiye", phone: "+90 555 000 0000", email: "hello@campusturkey.com", whatsapp: "WhatsApp us" },
+    contact: { address: "Şişli, Istanbul, Türkiye", phone: "+90 535 733 0775", email: "hello@campusturkey.com", whatsapp: "WhatsApp us" },
     portal: {
       account: { org: "Bright Futures Education", person: "Samuel Okoro", role: "Country representative", territory: "Nigeria", since: "Partner since March 2023", manager: "Fatima Bello", managerRole: "Your named contact" },
       kpis: [

@@ -46,7 +46,7 @@ export function BrandLockup({ height = 92, style }: { height?: number; style?: C
 }
 
 const WHATSAPP_HREF =
-  `https://wa.me/905550000000?text=${encodeURIComponent("Hello Campus Turkey, I have a question.")}`;
+  `https://wa.me/905357330775?text=${encodeURIComponent("Hello Campus Turkey, I have a question.")}`;
 
 /**
  * WhatsApp action. Default state is the icon disc alone; hover reveals the label in the

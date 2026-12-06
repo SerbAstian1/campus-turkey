@@ -124,7 +124,7 @@ export function useErrorStates(): Record<ErrorState, StateSpec> {
 
 const openWhatsApp = () =>
   window.open(
-    `https://wa.me/905550000000?text=${encodeURIComponent("Hello Campus Turkey, I have a question.")}`,
+    `https://wa.me/905357330775?text=${encodeURIComponent("Hello Campus Turkey, I have a question.")}`,
     "_blank",
     "noopener",
   );
