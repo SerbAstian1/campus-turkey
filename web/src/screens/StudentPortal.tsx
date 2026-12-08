@@ -24,6 +24,7 @@ import { BrandDivider, Button, Card, Icon, Input, LanguageSwitcher, Logo, ASSETS
 import { toast } from "@/app/toast";
 import { AlertDialog, ConfirmDialog } from "@/components/Dialogs";
 import { ItemOverflowMenu } from "@/components/ItemOverflowMenu";
+import { PortalSignOut } from "@/components/PortalSignOut";
 import { useT } from "@/i18n/context";
 import { useLocaleSwitch } from "@/i18n/switch";
 import {
@@ -116,10 +117,7 @@ export default function StudentPortal() {
             <span style={{ fontSize: "var(--fs-micro)", letterSpacing: ".08em", textTransform: "uppercase", color: "rgba(255,255,255,.62)" }}>{t("Language")}</span>
             <LanguageSwitcher value={lang} onChange={setLanguage} theme="onDark" />
           </div>
-          <a href="/portal" style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", color: "rgba(255,255,255,.7)", fontSize: "var(--fs-body-sm)", fontFamily: "var(--font-ui)" }}>
-            <Icon name="log-out" size={16} />
-            {t("Sign out")}
-          </a>
+          <PortalSignOut />
         </div>
       </aside>
 
@@ -611,7 +609,10 @@ function ClaimScreen({ message }: { message: string }) {
       <div style={{ width: "100%", maxWidth: 460, display: "flex", flexDirection: "column", gap: "var(--space-6)" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--space-4)" }}>
           <Logo variant="lockup" theme="onLight" height={40} assetBase={ASSETS} />
-          <div data-ct-no-translate><LanguageSwitcher value={lang} onChange={setLanguage} theme="onLight" compact /></div>
+          <div data-ct-no-translate style={{ display: "flex", alignItems: "center", gap: "var(--space-2)" }}>
+            <LanguageSwitcher value={lang} onChange={setLanguage} theme="onLight" compact />
+            <PortalSignOut appearance="light" />
+          </div>
         </div>
         <h1 style={{ fontSize: "var(--fs-h2)", margin: 0 }}>{t("Connect your application")}</h1>
         <p style={{ margin: 0, color: "var(--text-body)" }}>{message}</p>

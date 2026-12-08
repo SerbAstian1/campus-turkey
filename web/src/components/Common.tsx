@@ -7,6 +7,7 @@
 
 import { useState, type CSSProperties } from "react";
 import { Icon, Logo, ASSETS } from "@/ds";
+import { WHATSAPP_HREF } from "@/content/company";
 import { useT } from "@/i18n/context";
 
 /**
@@ -44,9 +45,6 @@ export function BrandLockup({ height = 92, style }: { height?: number; style?: C
     </span>
   );
 }
-
-const WHATSAPP_HREF =
-  `https://wa.me/905357330775?text=${encodeURIComponent("Hello Campus Turkey, I have a question.")}`;
 
 /**
  * WhatsApp action. Default state is the icon disc alone; hover reveals the label in the

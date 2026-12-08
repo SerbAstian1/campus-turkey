@@ -2,7 +2,7 @@
 
 import { Card, Icon, SectionHeading, ScrollReveal } from "@/ds";
 import { useT } from "@/i18n/context";
-import { useHref } from "@/app/router";
+import { WHATSAPP_HREF } from "@/content/company";
 import { accessibilityStatement } from "@/content/accessibility";
 import { PageBody, PageHero } from "./shared";
 
@@ -14,7 +14,6 @@ const bodyStyle = {
 
 export default function Accessibility() {
   const t = useT();
-  const href = useHref();
 
   return (
     <div style={{ background: "var(--surface-subtle)" }}>
@@ -43,10 +42,12 @@ export default function Accessibility() {
               <SectionHeading size="h3" title={t("Need help or want to report a barrier?")} />
               <p style={bodyStyle}>{t("Contact our team and we will do our best to help.")}</p>
               <a
-                href={href("contact")}
+                href={WHATSAPP_HREF}
+                target="_blank"
+                rel="noopener noreferrer"
                 style={{ display: "inline-flex", alignItems: "center", gap: "var(--space-2)", fontFamily: "var(--font-ui)", fontSize: "var(--fs-body-sm)", fontWeight: "var(--fw-medium)", color: "var(--green-700)" }}
               >
-                <Icon name="mail" size={16} />
+                <Icon name="message-circle" size={16} />
                 {t("Contact Campus Turkey")}
               </a>
             </div>

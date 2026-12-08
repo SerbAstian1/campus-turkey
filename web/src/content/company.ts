@@ -41,3 +41,7 @@ export const contact: ContactDetails = {
   email: "apply@campusturkey.org",
   whatsapp: "WhatsApp us",
 };
+
+/** The published company WhatsApp line, shared by the contact actions. */
+export const WHATSAPP_HREF =
+  `https://wa.me/905357330775?text=${encodeURIComponent("Hello Campus Turkey, I have a question.")}`;

@@ -26,6 +26,7 @@ import { toast } from "@/app/toast";
 import { CardGrid } from "@/components/CardGrid";
 import { ReferralActions } from "@/components/ReferralActions";
 import { ErrorScreen } from "./Errors";
+import { PortalSignOut } from "@/components/PortalSignOut";
 
 const STAGE_TONE: Record<PortalStudent["stage"], "brand" | "neutral" | "warning"> = {
   Registered: "brand", Visa: "brand", Offer: "neutral", Submitted: "neutral", Documents: "warning", Enquiry: "neutral",
@@ -631,7 +632,7 @@ function PortalView({ data, onReload }: { data: PortalData; onReload: () => void
             <span style={{ fontFamily: "var(--font-ui)", fontSize: "var(--fs-body-sm)", fontWeight: "var(--fw-semibold)", color: "var(--white)" }}>{account.manager}</span>
             <span style={{ fontSize: "var(--fs-caption)", color: "rgba(255,255,255,.66)" }}>{account.managerRole}</span>
           </div>
-          <Button variant="outlineOnDark" icon="log-out" onClick={() => go("portal")}>{t("Sign out")}</Button>
+          <PortalSignOut appearance="outline" />
         </div>
       </aside>
 

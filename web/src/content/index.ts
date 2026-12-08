@@ -19,7 +19,7 @@ export { nav, footerColumns, socials } from "./site";
 export type { NavEntry, FooterColumn, FooterLink } from "./site";
 export { serviceCards, stats, journey, testimonials } from "./home";
 export { scholarships, studentLife, generalFaq } from "./study";
-export { offices, milestones, leadership, accreditations, contact } from "./company";
+export { offices, milestones, leadership, accreditations, contact, WHATSAPP_HREF } from "./company";
 export { partnerBenefits, representativeSteps, representative } from "./partners";
 
 /* Namespaced: the portal's names (account, students, actions, wallet) are too generic

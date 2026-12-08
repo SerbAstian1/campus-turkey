@@ -39,6 +39,7 @@ import {
 } from "@/content";
 import { privacyNotice } from "@/content/privacy";
 import { accessibilityStatement } from "@/content/accessibility";
+import { WHATSAPP_HREF } from "@/content/company";
 import { getTranslator } from "@/i18n/messages";
 import { localePath, type Locale } from "@/i18n/locales";
 import type { FaqItem, Point } from "@/content";
@@ -750,7 +751,7 @@ export async function AccessibilitySeo({ locale }: { locale: Locale }) {
 
       <SeoLinks
         heading={t("Need help or want to report a barrier?")}
-        links={[{ href: localePath("/contact", locale), label: t("Contact Campus Turkey") }]}
+        links={[{ href: WHATSAPP_HREF, label: t("Contact Campus Turkey") }]}
       />
     </SeoDocument>
   );

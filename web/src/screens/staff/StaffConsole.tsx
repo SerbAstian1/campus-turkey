@@ -29,6 +29,7 @@ import { CommissionQueue } from "./CommissionQueue";
 import { LeadInbox } from "./LeadInbox";
 import { RepresentativeQueue } from "./RepresentativeQueue";
 import { AuditLog } from "./AuditLog";
+import { PortalSignOut } from "@/components/PortalSignOut";
 
 export type StaffRole = "SUPPORT" | "FINANCE" | "ADMIN";
 
@@ -188,21 +189,9 @@ export function StaffConsole({
           })}
         </nav>
 
-        <a
-          href="/portal"
-          style={{
-            marginTop: "auto",
-            display: "flex",
-            alignItems: "center",
-            gap: "var(--space-2)",
-            color: "rgba(255,255,255,.7)",
-            fontSize: "var(--fs-body-sm)",
-            fontFamily: "var(--font-ui)",
-          }}
-        >
-          <Icon name="log-out" size={16} />
-          Leave the console
-        </a>
+        <div style={{ marginTop: "auto" }}>
+          <PortalSignOut />
+        </div>
       </aside>
 
       <main style={{ padding: "var(--space-10) var(--space-8)", minWidth: 0 }}>

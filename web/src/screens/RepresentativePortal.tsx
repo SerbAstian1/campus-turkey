@@ -25,6 +25,7 @@ import { go } from "@/app/router";
 import { useT } from "@/i18n/context";
 import { useLocaleSwitch } from "@/i18n/switch";
 import { ReferralActions } from "@/components/ReferralActions";
+import { PortalSignOut } from "@/components/PortalSignOut";
 import {
   referStudent, useReferredStudents, useRepresentativeProfile, when,
   type ReferredStudent, type Stage,
@@ -149,10 +150,7 @@ export default function RepresentativePortal() {
             <span style={{ fontSize: "var(--fs-micro)", letterSpacing: ".08em", textTransform: "uppercase", color: "rgba(255,255,255,.62)" }}>{t("Language")}</span>
             <LanguageSwitcher value={lang} onChange={setLanguage} theme="onDark" />
           </div>
-          <a href="/portal" style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", color: "rgba(255,255,255,.7)", fontSize: "var(--fs-body-sm)", fontFamily: "var(--font-ui)" }}>
-            <Icon name="log-out" size={16} />
-            {t("Sign out")}
-          </a>
+          <PortalSignOut />
         </div>
       </aside>
 
