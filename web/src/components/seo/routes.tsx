@@ -38,6 +38,7 @@ import {
   representativeSteps,
 } from "@/content";
 import { privacyNotice } from "@/content/privacy";
+import { accessibilityStatement } from "@/content/accessibility";
 import { getTranslator } from "@/i18n/messages";
 import { localePath, type Locale } from "@/i18n/locales";
 import type { FaqItem, Point } from "@/content";
@@ -722,6 +723,33 @@ export async function PrivacySeo({ locale }: { locale: Locale }) {
 
       <SeoLinks
         heading={t("Questions about this page")}
+        links={[{ href: localePath("/contact", locale), label: t("Contact Campus Turkey") }]}
+      />
+    </SeoDocument>
+  );
+}
+
+/* --------------------------------------------------------- accessibility */
+
+/** Server-render the accessibility statement so it is available before hydration. */
+export async function AccessibilitySeo({ locale }: { locale: Locale }) {
+  const t = await getTranslator(locale);
+
+  return (
+    <SeoDocument>
+      <SeoTitle title={t(accessibilityStatement.title)} lead={t(accessibilityStatement.lead)} />
+
+      {accessibilityStatement.sections.map((section) => (
+        <SeoSection key={section.heading} heading={t(section.heading)}>
+          {section.paragraphs ? (
+            <SeoParagraphs paragraphs={section.paragraphs.map((paragraph) => t(paragraph))} />
+          ) : null}
+          {section.list ? <SeoList items={section.list.map((item) => t(item))} /> : null}
+        </SeoSection>
+      ))}
+
+      <SeoLinks
+        heading={t("Need help or want to report a barrier?")}
         links={[{ href: localePath("/contact", locale), label: t("Contact Campus Turkey") }]}
       />
     </SeoDocument>

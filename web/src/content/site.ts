@@ -63,6 +63,7 @@ export const footerColumns: FooterColumn[] = [
       { label: "About us", route: "about" },
       { label: "Resources", route: "resources" },
       { label: "Contact", route: "contact" },
+      { label: "Accessibility Compliance", route: "accessibility" },
       { label: "For hospitals", route: "institutions/hospitals" },
     ],
   },

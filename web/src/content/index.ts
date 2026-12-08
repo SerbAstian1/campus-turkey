@@ -13,6 +13,7 @@ export { universities, getUniversity, cities, languages, universityTypes, slugif
 export { services, getService } from "./services";
 export { institutions, getInstitution } from "./institutions";
 export { articles, getArticle } from "./articles";
+export { accessibilityStatement } from "./accessibility";
 
 export { nav, footerColumns, socials } from "./site";
 export type { NavEntry, FooterColumn, FooterLink } from "./site";

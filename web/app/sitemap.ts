@@ -79,6 +79,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/contact", now, "yearly", 0.6),
     // Low priority, but present: a privacy notice that cannot be found is not a notice.
     entry("/privacy", now, "yearly", 0.3),
+    entry("/accessibility", now, "yearly", 0.3),
   ];
 
   /**
