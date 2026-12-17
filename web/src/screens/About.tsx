@@ -4,7 +4,7 @@
 
 import { Button, CTABanner, Card, Icon, SectionHeading, ScrollReveal, StatBlock, TestimonialCard, TimelineTrack, ASSETS } from "@/ds";
 import { useT } from "@/i18n/context";
-import { accreditations, leadership, milestones, offices, stats, testimonials } from "@/content";
+import { accreditations, milestones, offices, stats, testimonials } from "@/content";
 import { go, useHref } from "@/app/router";
 import { IconCard, PageBody, PageHero } from "./shared";
 import { CardGrid } from "@/components/CardGrid";
@@ -33,7 +33,6 @@ export default function About() {
   const values = useValues();
   const statCards = translateContent(stats, t, ["label", "description"]);
   const timeline = translateContent(milestones, t, ["meta", "title", "description"]);
-  const team = translateContent(leadership, t, ["role", "note"]);
   const credentials = accreditations.map((a) => t(a));
   const quotes = translateContent(testimonials, t, ["quote", "role", "country"]);
   const officeCards = translateContent(offices, t, ["role"]);
@@ -83,26 +82,6 @@ export default function About() {
           <ScrollReveal delay={80}><TimelineTrack steps={timeline} /></ScrollReveal>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-10)" }}>
-          <ScrollReveal>
-            <SectionHeading eyebrow={t("Leadership")} title={t("The people you will deal with")}
-              lead={t("You get a named contact on day one, and they stay with your file.")} />
-          </ScrollReveal>
-          <CardGrid min={220} gap="var(--space-6)">
-            {team.map((p, i) => (
-              <ScrollReveal key={p.name} delay={i * 60} style={{ display: "flex" }}>
-                <Card padding="var(--space-6)" style={{ width: "100%", display: "flex", flexDirection: "column", gap: "var(--space-4)" }}>
-                  <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                    <h3 style={{ fontSize: "var(--fs-h4)", margin: 0 }}>{p.name}</h3>
-                    <span className="ct-eyebrow">{p.role}</span>
-                    <p style={{ fontSize: "var(--fs-body-sm)", color: "var(--text-body)", margin: "var(--space-2) 0 0" }}>{p.note}</p>
-                  </div>
-                </Card>
-              </ScrollReveal>
-            ))}
-          </CardGrid>
-        </div>
-
         <ScrollReveal>
           <Card surface="inverse" padding="var(--space-10)" radius="var(--radius-xl)" style={{ display: "flex", flexDirection: "column", gap: "var(--space-6)" }}>
             <span className="ct-eyebrow" style={{ color: "var(--green-300)" }}>{t("Credentials")}</span>
@@ -138,8 +117,7 @@ export default function About() {
                   <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-2)" }}>
                     <span className="ct-eyebrow">{o.role}</span>
                     <h3 style={{ fontSize: "var(--fs-h4)", margin: 0 }}>{o.city}</h3>
-                    <p style={{ color: "var(--text-body)", fontSize: "var(--fs-body-sm)", margin: 0 }}>{o.address}</p>
-                    <p style={{ color: "var(--green-700)", fontFamily: "var(--font-ui)", fontSize: "var(--fs-body-sm)", margin: 0 }}>{o.phone}</p>
+                    <p style={{ color: "var(--text-body)", fontSize: "var(--fs-body-sm)", whiteSpace: "pre-line", margin: 0 }}>{o.address}</p>
                   </div>
                 </Card>
               </ScrollReveal>
