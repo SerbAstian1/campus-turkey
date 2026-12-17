@@ -58,25 +58,6 @@ function AboutScreen({ data }) {
           <ScrollReveal delay={80}><TimelineTrack steps={data.milestones} /></ScrollReveal>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-10)" }}>
-          <ScrollReveal><SectionHeading eyebrow="Leadership" title="The people you will deal with"
-            lead="You get a named contact on day one, and they stay with your file." /></ScrollReveal>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: "var(--space-6)" }}>
-            {data.leadership.map((p, i) => (
-              <ScrollReveal key={p.name} delay={i * 60} style={{ display: "flex" }}>
-                <Card padding="var(--space-6)" style={{ width: "100%", display: "flex", flexDirection: "column", gap: "var(--space-4)" }}>
-                  <window.ImagePlaceholder slot={`person-${p.name}`} label="Portrait, 1:1" ratio="1 / 1" icon="user" />
-                  <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                    <h3 style={{ fontSize: "var(--fs-h4)", margin: 0 }}>{p.name}</h3>
-                    <span className="ct-eyebrow">{p.role}</span>
-                    <p style={{ fontSize: "var(--fs-body-sm)", color: "var(--text-body)", margin: "var(--space-2) 0 0" }}>{p.note}</p>
-                  </div>
-                </Card>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-
         <ScrollReveal>
           <Card surface="inverse" padding="var(--space-10)" radius="var(--radius-xl)" style={{ display: "flex", flexDirection: "column", gap: "var(--space-6)" }}>
             <span className="ct-eyebrow" style={{ color: "var(--green-300)" }}>Credentials</span>
@@ -101,21 +82,13 @@ function AboutScreen({ data }) {
 
         <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-10)" }}>
           <ScrollReveal><SectionHeading eyebrow="Offices" title="Where you can find us" /></ScrollReveal>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: "var(--space-6)" }}>
-            {data.offices.map((o, i) => (
-              <ScrollReveal key={o.city} delay={i * 70} style={{ display: "flex" }}>
-                <Card padding="var(--space-6)" style={{ width: "100%", display: "flex", flexDirection: "column", gap: "var(--space-4)" }}>
-                  <window.ImagePlaceholder slot={`office-${o.city}`} label={`${o.city} office, 16:9`} ratio="16 / 9" icon="building-2" />
-                  <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-2)" }}>
-                    <span className="ct-eyebrow">{o.role}</span>
-                    <h3 style={{ fontSize: "var(--fs-h4)", margin: 0 }}>{o.city}</h3>
-                    <p style={{ color: "var(--text-body)", fontSize: "var(--fs-body-sm)", margin: 0 }}>{o.address}</p>
-                    <p style={{ color: "var(--green-700)", fontFamily: "var(--font-ui)", fontSize: "var(--fs-body-sm)", margin: 0 }}>{o.phone}</p>
-                  </div>
-                </Card>
-              </ScrollReveal>
-            ))}
-          </div>
+          <Card padding="var(--space-8)" style={{ maxWidth: 720 }}>
+            <span className="ct-eyebrow">Head office</span>
+            <h3 style={{ fontSize: "var(--fs-h4)", margin: "var(--space-2) 0" }}>CAMPUS TURKEY – HEAD OFFICE</h3>
+            <p style={{ color: "var(--text-body)", lineHeight: "var(--lh-body)", margin: 0, whiteSpace: "pre-line" }}>
+              {"Maison Kokou Cleance, Lot 603, 2nd Floor\nMidombo, Akpakpa, 3rd Arrondissement\nCotonou, Littoral Department\nRepublic of Benin"}
+            </p>
+          </Card>
         </div>
 
         <ScrollReveal><CTABanner eyebrow="Start here" title="Tell us what you need in Türkiye"
