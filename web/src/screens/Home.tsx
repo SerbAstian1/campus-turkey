@@ -150,7 +150,7 @@ function Hero({ onApply, onExplore }: { onApply: () => void; onExplore: () => vo
       */}
       <span style={{ position: "absolute", inset: 0, background: "var(--gradient-protect-bottom)" }} />
       <div className="ct-container" style={{ position: "relative", zIndex: 2, marginTop: "auto", paddingBottom: "clamp(56px,8vw,110px)", display: "flex", flexDirection: "column", gap: "var(--space-6)" }}>
-        <ScrollReveal style={{ display: "flex" }}><Badge tone="onDark" dot>{t("Applications open for the 2026 intake")}</Badge></ScrollReveal>
+        <ScrollReveal style={{ display: "flex" }}><Badge tone="onDark" dot>{t("Applications open for the 2027 intake")}</Badge></ScrollReveal>
         <ScrollReveal delay={80}>
           <h1 style={{ color: "var(--white)", fontSize: "var(--fs-display-1)", lineHeight: "var(--lh-display)", letterSpacing: "var(--ls-display)", maxWidth: "15ch", margin: 0 }}>
             {t("Study in Türkiye")}
@@ -158,7 +158,7 @@ function Hero({ onApply, onExplore }: { onApply: () => void; onExplore: () => vo
         </ScrollReveal>
         <ScrollReveal delay={160}>
           <p style={{ color: "rgba(255,255,255,.9)", fontSize: "var(--fs-lead)", lineHeight: "var(--lh-body)", maxWidth: 560 }}>
-            {t("Campus Turkey is your gateway to Türkiye. We help students, patients, businesses, workers and partners reach education, healthcare, business and employment opportunities here.")}
+            {t("Campus Turkey is your exclusive gateway to Türkiye. We help students, patients, businesses, workers and partners reach education, healthcare, business and employment opportunities here.")}
           </p>
         </ScrollReveal>
         <ScrollReveal delay={240} style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-3)", marginTop: "var(--space-2)", alignItems: "center" }}>
