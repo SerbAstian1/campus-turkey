@@ -369,5 +369,19 @@
   "Time needed": "Tiempo necesario",
   "Typical price": "Precio habitual",
   "When it is paid": "Cuando se abone",
-  "how we handle your information": "cómo gestionamos tus datos"
+  "how we handle your information": "cómo gestionamos tus datos",
+  "Contact for tuition": "Consultar matrícula",
+  "Grid view": "Vista de cuadrícula",
+  "List view": "Vista de lista",
+  "Photo": "Foto",
+  "Showing {shown} of {total} universities": "Se muestran {shown} de {total} universidades",
+  "Sort": "Ordenar",
+  "Taught in {languages}.": "Se imparte en {languages}.",
+  "Tuition from": "Matrícula desde",
+  "View": "Ver",
+  "Who you will deal with": "Quién se encargará de tu solicitud",
+  "via Wikimedia Commons": "vía Wikimedia Commons",
+  "{count} programs": "{count} programas",
+  "We could not load the directory.": "No se pudo cargar el directorio de universidades.",
+  "We could not reach the server.": "No se pudo conectar con el servidor."
 }

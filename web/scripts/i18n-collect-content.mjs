@@ -32,6 +32,7 @@ import { partnerBenefits, representative, representativeSteps } from "../src/con
 import { offices, leadership, milestones, accreditations } from "../src/content/company.ts";
 import { articles } from "../src/content/articles.ts";
 import { footerColumns } from "../src/content/site.ts";
+import { universities } from "../src/content/universities.ts";
 
 import { COUNTRIES as APPLY_COUNTRIES, CITIES, INTAKES, LEVELS } from "../src/screens/Apply.tsx";
 import { TOPICS } from "../src/screens/Contact.tsx";
@@ -105,6 +106,24 @@ const MEGA_MENUS = [
   ] },
 ];
 collectContentStrings(MEGA_MENUS, MEGA_KEYS, found);
+
+/* University details read these fields from the database. Keep their seeded copy in
+   the same source catalogue so each displayed description, ranking, faculty and intake
+   date can be translated through the normal English-keyed message lookup. Generic
+   city-based descriptions use parameterized entries rather than one key per city. */
+for (const university of universities) {
+  if (university.about && !/^A (public|private) university in .+\. We place students here every intake and can confirm current tuition, scholarship room and deadlines before you apply\.$/.test(university.about)) {
+    found.add(university.about);
+  }
+  if (university.ranking) found.add(university.ranking);
+  for (const faculty of university.faculties ?? []) found.add(faculty);
+  for (const [label, value] of university.deadlines ?? []) {
+    found.add(label);
+    found.add(value);
+  }
+}
+found.add("A public university in {city}. We place students here every intake and can confirm current tuition, scholarship room and deadlines before you apply.");
+found.add("A private university in {city}. We place students here every intake and can confirm current tuition, scholarship room and deadlines before you apply.");
 
 /* Flat option lists, consumed via `t(value)` directly rather than through
    `translateContent` — every string in each list needs the catalogue, no key to check. */

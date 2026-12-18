@@ -65,6 +65,11 @@ export default function Universities() {
   const { filters, update, reset } = useFilters();
   const facets = useFacets();
   const directory = useDirectory(filters);
+  const directoryError = directory.error === "We could not load the directory."
+    ? t("We could not load the directory.")
+    : directory.error === "We could not reach the server."
+      ? t("We could not reach the server.")
+      : directory.error;
 
   const [view, setView] = useState<"grid" | "list">("grid");
   const [pin, setPin] = useState<string | null>(null);
@@ -134,6 +139,11 @@ export default function Universities() {
           onViewChange={setView} onClear={clear}
           sort={sorts.find((s) => s.value === filters.sort)?.label ?? sorts[0].label}
           sortOptions={sorts.map((s) => s.label)}
+          countText={t("Showing {shown} of {total} universities", { shown: directory.items.length, total: directory.total })}
+          clearFiltersLabel={t("Clear filters")}
+          sortLabel={t("Sort")}
+          gridViewLabel={t("Grid view")}
+          listViewLabel={t("List view")}
           onSortChange={(e) => {
             const chosen = sorts.find((s) => s.label === e.target.value);
             if (chosen) update({ sort: chosen.value });
@@ -142,7 +152,7 @@ export default function Universities() {
         {directory.error ? (
           <Card style={{ textAlign: "center", padding: "var(--space-16)" }}>
             <Icon name="alert-circle" size={26} color="var(--status-danger)" />
-            <h3 style={{ margin: "var(--space-4) 0 var(--space-2)", fontSize: "var(--fs-h3)" }}>{directory.error}</h3>
+            <h3 style={{ margin: "var(--space-4) 0 var(--space-2)", fontSize: "var(--fs-h3)" }}>{directoryError}</h3>
             <p style={{ color: "var(--text-muted)", marginBottom: "var(--space-5)" }}>{t("This is usually temporary. Try again in a moment.")}</p>
           </Card>
         ) : directory.items.length ? (
@@ -168,8 +178,14 @@ export default function Universities() {
                    * when the card takes a `typeLabel`.
                    */
                   type={u.type === "PUBLIC" ? "Public" : "Private"}
-                  languages={u.languages} tuition={u.tuitionDisplay}
+                  typeLabel={t(u.type === "PUBLIC" ? "Public" : "Private")}
+                  languages={u.languages.map((language) => t(language))} tuition={u.tuitionDisplay}
                   scholarship={u.scholarship} programs={u.programCount}
+                  scholarshipLabel={t("Scholarship")}
+                  programsText={t("{count} programs", { count: u.programCount })}
+                  tuitionFromLabel={t("Tuition from")}
+                  contactForTuitionLabel={t("Contact for tuition")}
+                  viewLabel={t("View")}
                   /* Campus photographs only — see `universityCardImage` for why a card
                      cannot carry a city picture the way the detail hero can. */
                   image={universityCardImage(u.slug)}

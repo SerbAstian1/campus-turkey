@@ -698,11 +698,17 @@ function UniversityCard({
   name,
   city,
   type = "Public",
+  typeLabel = type,
   languages = [],
   tuition,
+  tuitionFromLabel = "Tuition from",
+  contactForTuitionLabel = "Contact for tuition",
   scholarship = false,
+  scholarshipLabel = "Scholarship",
   image,
   programs,
+  programsText,
+  viewLabel = "View",
   href = "#",
   layout = "grid",
   className,
@@ -752,10 +758,10 @@ function UniversityCard({
     }
   }, /*#__PURE__*/React.createElement(__ds_scope.Badge, {
     tone: type === "Public" ? "brand" : "neutral"
-  }, type), scholarship ? /*#__PURE__*/React.createElement(__ds_scope.Badge, {
+  }, typeLabel), scholarship ? /*#__PURE__*/React.createElement(__ds_scope.Badge, {
     tone: "solid",
     icon: "badge-check"
-  }, "Scholarship") : null), /*#__PURE__*/React.createElement("h3", {
+  }, scholarshipLabel) : null), /*#__PURE__*/React.createElement("h3", {
     style: {
       fontSize: "var(--fs-h4)",
       margin: 0
@@ -796,7 +802,7 @@ function UniversityCard({
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
     name: "book-open",
     size: 13
-  }), programs, " programs") : null), /*#__PURE__*/React.createElement("div", {
+  }), programsText ?? `${programs} programs`) : null), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       alignItems: "center",
@@ -817,11 +823,11 @@ function UniversityCard({
       color: "var(--text-muted)",
       fontSize: "var(--fs-caption)"
     }
-  }, "Tuition from "), /*#__PURE__*/React.createElement("strong", {
+  }, `${tuitionFromLabel} `), /*#__PURE__*/React.createElement("strong", {
     style: {
       fontWeight: "var(--fw-semibold)"
     }
-  }, tuition)) : "Contact for tuition"), /*#__PURE__*/React.createElement("span", {
+  }, tuition)) : contactForTuitionLabel), /*#__PURE__*/React.createElement("span", {
     style: {
       display: "inline-flex",
       alignItems: "center",
@@ -830,7 +836,7 @@ function UniversityCard({
       fontWeight: "var(--fw-semibold)",
       color: "var(--green-600)"
     }
-  }, "View ", /*#__PURE__*/React.createElement(__ds_scope.Icon, {
+  }, `${viewLabel} `, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
     name: "arrow-right",
     size: 15
   })))));
@@ -2695,6 +2701,11 @@ function DirectoryToolbar({
   onClear,
   view = "grid",
   onViewChange,
+  countText,
+  clearFiltersLabel = "Clear filters",
+  sortLabel = "Sort",
+  gridViewLabel = "Grid view",
+  listViewLabel = "List view",
   className,
   style
 }) {
@@ -2717,11 +2728,7 @@ function DirectoryToolbar({
       fontSize: "var(--fs-body-sm)",
       color: "var(--green-800)"
     }
-  }, "Showing ", /*#__PURE__*/React.createElement("strong", {
-    style: {
-      fontWeight: "var(--fw-semibold)"
-    }
-  }, shown), " of ", total, " universities"), /*#__PURE__*/React.createElement("button", {
+  }, countText ?? `Showing ${shown} of ${total} universities`), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: onClear,
     style: {
@@ -2738,7 +2745,7 @@ function DirectoryToolbar({
   }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
     name: "rotate-ccw",
     size: 14
-  }), "Clear filters"), /*#__PURE__*/React.createElement("div", {
+  }), clearFiltersLabel), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       alignItems: "center",
@@ -2751,7 +2758,7 @@ function DirectoryToolbar({
       fontSize: "var(--fs-caption)",
       color: "var(--text-muted)"
     }
-  }, "Sort"), /*#__PURE__*/React.createElement("select", {
+  }, sortLabel), /*#__PURE__*/React.createElement("select", {
     value: sort,
     onChange: onSortChange,
     style: {
@@ -2781,7 +2788,7 @@ function DirectoryToolbar({
     key: v,
     type: "button",
     onClick: () => onViewChange && onViewChange(v),
-    "aria-label": `${v} view`,
+    "aria-label": v === "grid" ? gridViewLabel : listViewLabel,
     style: {
       width: 32,
       height: 30,

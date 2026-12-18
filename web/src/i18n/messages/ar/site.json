@@ -370,5 +370,19 @@
   "Time needed": "الوقت المطلوب",
   "Typical price": "السعر المعتاد",
   "When it is paid": "عند سداد المبلغ",
-  "how we handle your information": "كيفية تعاملنا مع معلوماتك"
+  "how we handle your information": "كيفية تعاملنا مع معلوماتك",
+  "Contact for tuition": "تواصل لمعرفة الرسوم الدراسية",
+  "Grid view": "عرض شبكي",
+  "List view": "عرض قائمة",
+  "Photo": "الصورة",
+  "Showing {shown} of {total} universities": "عرض {shown} من أصل {total} جامعة",
+  "Sort": "ترتيب",
+  "Taught in {languages}.": "لغة التدريس: {languages}.",
+  "Tuition from": "الرسوم الدراسية تبدأ من",
+  "View": "عرض",
+  "Who you will deal with": "من سيتولى متابعة طلبك",
+  "via Wikimedia Commons": "عبر ويكيميديا كومنز",
+  "{count} programs": "{count} برنامج",
+  "We could not load the directory.": "تعذر تحميل دليل الجامعات.",
+  "We could not reach the server.": "تعذر الاتصال بالخادم."
 }

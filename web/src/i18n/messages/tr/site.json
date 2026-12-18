@@ -370,5 +370,19 @@
   "Time needed": "Gerekli süre",
   "Typical price": "Ortalama fiyat",
   "When it is paid": "Ödeme yapıldığında",
-  "how we handle your information": "Bilgilerinizi nasıl işliyoruz?"
+  "how we handle your information": "Bilgilerinizi nasıl işliyoruz?",
+  "Contact for tuition": "Ücret bilgisi için iletişime geçin",
+  "Grid view": "Izgara görünümü",
+  "List view": "Liste görünümü",
+  "Photo": "Fotoğraf",
+  "Showing {shown} of {total} universities": "Toplam {total} üniversiteden {shown} tanesi gösteriliyor",
+  "Sort": "Sıralama",
+  "Taught in {languages}.": "Eğitim dili: {languages}.",
+  "Tuition from": "Öğrenim ücreti:",
+  "View": "Görüntüle",
+  "Who you will deal with": "Başvurunuzla kim ilgilenecek",
+  "via Wikimedia Commons": "Wikimedia Commons aracılığıyla",
+  "{count} programs": "{count} program",
+  "We could not load the directory.": "Üniversite rehberi yüklenemedi.",
+  "We could not reach the server.": "Sunucuya ulaşılamadı."
 }

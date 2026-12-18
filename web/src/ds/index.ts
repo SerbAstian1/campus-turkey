@@ -113,11 +113,17 @@ export interface UniversityCardProps extends CommonProps {
   name: string;
   city: string;
   type?: "Public" | "Private";
+  typeLabel?: string;
   languages?: string[];
   tuition?: string;
+  tuitionFromLabel?: string;
+  contactForTuitionLabel?: string;
   scholarship?: boolean;
+  scholarshipLabel?: string;
   image?: string;
   programs?: number;
+  programsText?: string;
+  viewLabel?: string;
   href?: string;
   layout?: "grid" | "row";
 }
@@ -292,6 +298,11 @@ export interface DirectoryToolbarProps extends CommonProps {
   onClear?: () => void;
   view?: "grid" | "list";
   onViewChange?: (view: "grid" | "list") => void;
+  countText?: string;
+  clearFiltersLabel?: string;
+  sortLabel?: string;
+  gridViewLabel?: string;
+  listViewLabel?: string;
 }
 
 export interface FooterProps extends CommonProps {

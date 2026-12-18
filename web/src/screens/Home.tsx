@@ -527,7 +527,10 @@ function FeaturedUniversities() {
           {universities.slice(0, 3).map((u, i) => (
             <ScrollReveal key={u.name} delay={i * 80} style={{ display: "flex" }}>
               <UniversityCard
-                name={u.name} city={u.city} type={u.type} languages={u.languages} tuition={u.tuition}
+                name={u.name} city={u.city} type={u.type} tuition={u.tuition}
+                typeLabel={t(u.type)} languages={u.languages.map((language) => t(language))}
+                scholarshipLabel={t("Scholarship")} programsText={t("{count} programs", { count: u.programs })}
+                tuitionFromLabel={t("Tuition from")} contactForTuitionLabel={t("Contact for tuition")} viewLabel={t("View")}
                 scholarship={u.scholarship} programs={u.programs}
                 image={universityCardImage(u.slug)}
                 href={href(`university/${u.slug}`)} style={{ width: "100%" }}

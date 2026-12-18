@@ -64,13 +64,23 @@ export interface SimilarUniversity {
 /**
  * The enum the database stores; the word the card shows.
  *
- * Not translated, and the parameter is no longer called `t`. `UniversityCard` uses this
- * single prop as both the badge's text and its styling switch — `tone: type === "Public"
- * ? "brand" : "neutral"` — so a translated value renders correctly and silently turns
- * every public university's badge grey in sixteen of the seventeen languages. Translate
- * it when the card accepts a separate label.
+ * Keep the English enum for badge styling and translate the separate visible label.
  */
-const typeLabel = (kind: "PUBLIC" | "PRIVATE") => (kind === "PUBLIC" ? "Public" : "Private");
+const typeLabel = (kind: "PUBLIC" | "PRIVATE", t: (message: string) => string) =>
+  t(kind === "PUBLIC" ? "Public" : "Private");
+
+function translatedUniversityAbout(
+  about: string,
+  t: (message: string, values?: Record<string, string | number>) => string,
+) {
+  const generic = /^A (public|private) university in (.+)\. We place students here every intake and can confirm current tuition, scholarship room and deadlines before you apply\.$/.exec(about);
+  if (!generic) return t(about);
+
+  const message = generic[1] === "public"
+    ? "A public university in {city}. We place students here every intake and can confirm current tuition, scholarship room and deadlines before you apply."
+    : "A private university in {city}. We place students here every intake and can confirm current tuition, scholarship room and deadlines before you apply.";
+  return t(message, { city: generic[2]! });
+}
 
 /**
  * The photographer's credit, under the picture.
@@ -90,6 +100,7 @@ const typeLabel = (kind: "PUBLIC" | "PRIVATE") => (kind === "PUBLIC" ? "Public" 
  */
 function PhotoCredit({ slug }: { slug: string }) {
   const photo = universityPhoto(slug);
+  const t = useT();
   if (!photo) return null;
 
   /*
@@ -107,7 +118,7 @@ function PhotoCredit({ slug }: { slug: string }) {
       // On the hero photograph rather than on paper, so the muted grey would vanish.
       fontSize: "var(--fs-micro)", color: "rgba(255,255,255,.72)",
     }}>
-      {"Photo: "}
+      {t("Photo")}{": "}
       <a href={photo.source} target="_blank" rel="noopener noreferrer nofollow" style={linkStyle}>
         {photo.author}
       </a>
@@ -119,7 +130,7 @@ function PhotoCredit({ slug }: { slug: string }) {
           </a>
         )
         : photo.licence}
-      {" · via Wikimedia Commons"}
+      {" · "}{t("via Wikimedia Commons")}
     </p>
   );
 }
@@ -185,11 +196,13 @@ export default function UniversityDetail({
           </button>
           <div style={{ display: "flex", gap: "var(--space-2)", flexWrap: "wrap" }}>
             <Badge tone="onDark" icon="map-pin">{u.city}</Badge>
-            <Badge tone="onDark">{u.type}</Badge>
+            <Badge tone="onDark">{typeLabel(u.type, t)}</Badge>
             {u.scholarship ? <Badge tone="onDark" icon="award">{t("Scholarships available")}</Badge> : null}
           </div>
           <h1 style={{ color: "var(--white)", fontSize: "var(--fs-display-2)", lineHeight: "var(--lh-display)", maxWidth: "18ch", margin: 0 }}>{u.name}</h1>
-          <p style={{ color: "rgba(255,255,255,.86)", fontSize: "var(--fs-lead)", maxWidth: 620, margin: 0 }}>{u.ranking}. Taught in {u.languages.join(" and ")}.</p>
+          <p style={{ color: "rgba(255,255,255,.86)", fontSize: "var(--fs-lead)", maxWidth: 620, margin: 0 }}>
+            {u.ranking ? `${t(u.ranking)}. ` : ""}{t("Taught in {languages}.", { languages: u.languages.map((language) => t(language)).join(", ") })}
+          </p>
           <div style={{ display: "flex", gap: "var(--space-3)", flexWrap: "wrap", marginTop: "var(--space-2)", alignItems: "center" }}>
             <Button variant="onDark" size="lg" onClick={() => go("apply")}>{t("Apply Now")}</Button>
             <Button variant="outlineOnDark" size="lg" icon="calendar-check" onClick={() => go("contact")}>{t("Book a Consultation")}</Button>
@@ -217,7 +230,7 @@ export default function UniversityDetail({
             */}
             <ScrollReveal style={{ display: "flex", flexDirection: "column", gap: "var(--space-6)" }}>
               <h2 style={{ fontSize: "var(--fs-h2)", margin: 0 }}>{t("About the university")}</h2>
-              <p style={{ fontSize: "var(--fs-lead)", lineHeight: "var(--lh-body)", color: "var(--text-body)", margin: 0 }}>{u.about}</p>
+              <p style={{ fontSize: "var(--fs-lead)", lineHeight: "var(--lh-body)", color: "var(--text-body)", margin: 0 }}>{translatedUniversityAbout(u.about, t)}</p>
               <BrandDivider />
               {/* Rows with no value are dropped rather than shown empty. A fact panel with
                   "Founded —" reads as missing data on the university's part rather than
@@ -239,7 +252,7 @@ export default function UniversityDetail({
             <ScrollReveal delay={80} style={{ display: "flex", flexDirection: "column", gap: "var(--space-5)" }}>
               <h2 style={{ fontSize: "var(--fs-h2)", margin: 0 }}>{t("Popular faculties")}</h2>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-3)" }}>
-                {u.faculties.map((f) => <Tag key={f}>{f}</Tag>)}
+                {u.faculties.map((f) => <Tag key={f}>{t(f)}</Tag>)}
               </div>
             </ScrollReveal>
 
@@ -248,8 +261,8 @@ export default function UniversityDetail({
               <Card padding="var(--space-8)" style={{ display: "flex", flexDirection: "column", gap: "var(--space-4)" }}>
                 {u.deadlines.map(([k, v], i) => (
                   <div key={k} style={{ display: "flex", justifyContent: "space-between", gap: "var(--space-6)", flexWrap: "wrap", paddingTop: i ? "var(--space-4)" : 0, borderTop: i ? "1px solid var(--border-subtle)" : "none" }}>
-                    <span style={{ fontFamily: "var(--font-ui)", fontWeight: "var(--fw-medium)", color: "var(--green-800)" }}>{k}</span>
-                    <span style={{ color: "var(--text-body)" }}>{v}</span>
+                    <span style={{ fontFamily: "var(--font-ui)", fontWeight: "var(--fw-medium)", color: "var(--green-800)" }}>{t(k)}</span>
+                    <span style={{ color: "var(--text-body)" }}>{t(v)}</span>
                   </div>
                 ))}
               </Card>
@@ -259,9 +272,11 @@ export default function UniversityDetail({
               <h2 style={{ fontSize: "var(--fs-h2)", margin: 0 }}>{t("Similar universities")}</h2>
               <CardGrid min={220} gap="var(--space-5)">
                 {similar.map((s) => (
-                  <UniversityCard key={s.slug} name={s.name} city={s.city} type={typeLabel(s.type)} languages={s.languages}
+                  <UniversityCard key={s.slug} name={s.name} city={s.city} type={s.type === "PUBLIC" ? "Public" : "Private"} typeLabel={typeLabel(s.type, t)} languages={s.languages.map((language) => t(language))}
                     image={universityCardImage(s.slug)}
                     tuition={s.tuition} scholarship={s.scholarship} programs={s.programs}
+                    scholarshipLabel={t("Scholarship")} programsText={t("{count} programs", { count: s.programs })}
+                    tuitionFromLabel={t("Tuition from")} contactForTuitionLabel={t("Contact for tuition")} viewLabel={t("View")}
                     href={href(`university/${s.slug}`)} style={{ width: "100%" }} />
                 ))}
               </CardGrid>

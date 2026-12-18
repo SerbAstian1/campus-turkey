@@ -370,5 +370,19 @@
   "Time needed": "Temps nécessaire",
   "Typical price": "Prix habituel",
   "When it is paid": "Lorsqu'il est versé",
-  "how we handle your information": "Comment nous traitons vos données personnelles"
+  "how we handle your information": "Comment nous traitons vos données personnelles",
+  "Contact for tuition": "Nous contacter pour connaître les frais",
+  "Grid view": "Affichage en grille",
+  "List view": "Affichage en liste",
+  "Photo": "Photo",
+  "Showing {shown} of {total} universities": "Affichage de {shown} universités sur {total}",
+  "Sort": "Trier",
+  "Taught in {languages}.": "Langue(s) d’enseignement : {languages}.",
+  "Tuition from": "Frais de scolarité à partir de",
+  "View": "Voir",
+  "Who you will deal with": "Votre interlocuteur",
+  "via Wikimedia Commons": "par Wikimedia Commons",
+  "{count} programs": "{count} programmes",
+  "We could not load the directory.": "Impossible de charger le répertoire des universités.",
+  "We could not reach the server.": "Impossible de joindre le serveur."
 }
