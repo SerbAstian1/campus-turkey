@@ -109,6 +109,16 @@ export default function About() {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-10)" }}>
+          <ScrollReveal><SectionHeading eyebrow={t("Who you will deal with")} title={t("Consultation Officer")} /></ScrollReveal>
+          <ScrollReveal style={{ display: "flex" }}>
+            <Card padding="var(--space-6)" style={{ width: "100%", maxWidth: 420, display: "flex", flexDirection: "column", gap: "var(--space-3)" }}>
+              <h3 style={{ fontSize: "var(--fs-h4)", margin: 0 }}>{t("Consultation Officer")}</h3>
+              <a href="tel:+905357330775" style={{ color: "var(--green-700)", fontFamily: "var(--font-ui)", fontSize: "var(--fs-body-sm)", textDecoration: "none" }}>
+                +90 535 733 0775
+              </a>
+            </Card>
+          </ScrollReveal>
+
           <ScrollReveal><SectionHeading eyebrow={t("Offices")} title={t("Where you can find us")} /></ScrollReveal>
           <CardGrid min={240} gap="var(--space-6)">
             {officeCards.map((o, i) => (
